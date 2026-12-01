@@ -18,5 +18,5 @@ I am an experienced QA learning code-based automation.
 
 ## Git
 - Never commit or push without my confirmation. Propose the message.
-- Small commits, one per finished test.
+- Small commits, one per logical change
 - Warn me if files may be unsaved before running tests.
