@@ -6,14 +6,17 @@ This is a work in progress: I am building it step by step as a portfolio of code
 
 ## What's covered
 
-Login scenarios:
-- Valid user lands on the products page
-- Locked out user sees an error message
-- Wrong credentials show an error message
-- Empty username shows an error message
-- Empty password shows an error message
+- **Login** (`tests/login.spec.ts`): valid user lands on the products page; locked out user, wrong credentials, empty username and empty password show the right error. The four error cases are a single data-driven test.
+- **Cart** (`tests/cart.spec.ts`): adding a product updates the cart counter.
+- **Purchase flow** (`tests/purchase.spec.ts`): complete golden path from login to order confirmation, split into named steps that show up in the report.
 
-Each test asserts both the visible result (text or error message) and the page URL.
+## Highlights
+
+- **Page Object Model**: one class per page in `pages/`, with locators defined once and methods named after user actions. Assertions stay in the tests.
+- **Custom fixtures**: page objects are injected into tests (`fixtures/index.ts`), so tests don't build them by hand.
+- **Test data kept out of the tests**: users, buyer data and login cases live in `test-data/`.
+- **Tags**: `@smoke` marks the essential tests, so they can run on their own.
+- **Web-first assertions**: no fixed waits; Playwright retries until the condition is met.
 
 ## Getting started
 
@@ -27,7 +30,13 @@ npx playwright install
 npx playwright test
 ```
 
-To open the HTML report after a run:
+Run only the smoke tests:
+
+```bash
+npx playwright test --grep @smoke
+```
+
+Open the HTML report after a run:
 
 ```bash
 npx playwright show-report
@@ -35,13 +44,14 @@ npx playwright show-report
 
 ## Project structure
 
-- `tests/` - test specs
-- `test-data/` - test users (the public SauceDemo accounts)
+- `tests/` - test specs, grouped by feature area
+- `pages/` - page objects
+- `fixtures/` - custom fixtures that provide the page objects
+- `test-data/` - test users, buyer data and login cases
 - `playwright.config.ts` - Playwright configuration (base URL, test id attribute, browsers)
 
 ## Roadmap
 
-- Page Object Model
-- Full purchase flow (login to checkout)
+- More cart and checkout scenarios (remove item, empty fields, order total, sorting)
 - Accessibility, API and data-driven tests
-- CI with GitHub Actions
+- Additional browsers and CI with GitHub Actions
