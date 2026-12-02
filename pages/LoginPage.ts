@@ -12,4 +12,9 @@ export class LoginPage {
     await this.page.getByTestId('password').fill(password);
     await this.page.getByTestId('login-button').click();
   }
+
+  errorMessage() {
+    return this.page.getByTestId('error');
+  }
+  
 }

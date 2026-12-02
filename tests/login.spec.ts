@@ -14,7 +14,7 @@ for (const c of invalidLoginCases) {
   test(`Login - ${c.name} sees error message`, async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(c.username, c.password);
-    await expect(page.getByTestId('error')).toHaveText(c.message);
+    await expect(loginPage.errorMessage()).toHaveText(c.message);
     await expect(page).toHaveURL('/');
   });
 }
