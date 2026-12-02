@@ -10,4 +10,12 @@ export class InventoryPage {
   products() {
     return this.page.getByTestId('inventory-item');
   }
+
+  async addToCart(product: string) {
+    await this.page.getByTestId(`add-to-cart-${product}`).click();
+  }
+
+  cartBadge() {
+    return this.page.getByTestId('shopping-cart-badge');
+  }
 }
