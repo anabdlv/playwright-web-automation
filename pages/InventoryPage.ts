@@ -18,4 +18,9 @@ export class InventoryPage {
   cartBadge() {
     return this.page.getByTestId('shopping-cart-badge');
   }
+
+  async openCart() {
+    await this.page.getByTestId('shopping-cart-link').click();
+  }
+
 }
