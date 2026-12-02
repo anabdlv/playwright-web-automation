@@ -11,7 +11,8 @@ I am an experienced QA learning code-based automation.
 - Prove a locator in isolation before changing a page object.
 
 ## Project
-- Practice site: https://www.saucedemo.com (public). Nothing here comes from employer code.
+- Practice site: https://www.saucedemo.com (public). 
+- All code is original, written against a public practice site.
 - Layout: tests/ for specs, pages/ for page objects (one per screen).
 - Keep page objects simple; refactor after the second copy-paste.
 - Test names are declarative: "Login - valid user lands on products page".

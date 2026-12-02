@@ -27,19 +27,19 @@ git clone https://github.com/anabdlv/playwright-web-automation.git
 cd playwright-web-automation
 npm install
 npx playwright install
-npx playwright test
+npm test
 ```
 
 Run only the smoke tests:
 
 ```bash
-npx playwright test --grep @smoke
+npm run test:smoke
 ```
 
 Open the HTML report after a run:
 
 ```bash
-npx playwright show-report
+npm run report
 ```
 
 ## Project structure
