@@ -10,4 +10,13 @@ export class CartPage {
   async checkout() {
     await this.page.getByTestId('checkout').click();
   }
+
+  items() {
+    return this.page.getByTestId('inventory-item');
+  }
+
+  async removeItem(product: string) {
+    await this.page.getByTestId(`remove-${product}`).click();
+  }
+  
 }
