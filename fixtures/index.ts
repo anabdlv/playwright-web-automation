@@ -3,12 +3,14 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { users } from '../test-data/users';
 
 type Pages = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  loggedInInventoryPage: InventoryPage;
 };
 
 export const test = base.extend<Pages>({
@@ -24,6 +26,11 @@ export const test = base.extend<Pages>({
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
   },
+  loggedInInventoryPage: async ({ loginPage, inventoryPage }, use) => {
+    await loginPage.goto();
+    await loginPage.login(users.standard.username, users.standard.password);
+    await use(inventoryPage);
+  }
 });
 
 export { expect };
