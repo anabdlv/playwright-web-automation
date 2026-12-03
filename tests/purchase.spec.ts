@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures';
 import { users } from '../test-data/users';
 import { buyer } from '../test-data/buyer';
 
-test('Purchase - complete flow from login to confirmation', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage, cartPage, checkoutPage, checkoutOverviewPage }) => {
+test('Purchase - complete flow from login to confirmation', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage, cartPage, checkoutPage, checkoutOverviewPage, checkoutCompletePage }) => {
     await test.step('Log in', async () => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
@@ -27,9 +27,9 @@ test('Purchase - complete flow from login to confirmation', { tag: '@smoke' }, a
     await checkoutOverviewPage.finish();
   });
     await test.step('See the confirmation and go back', async () => {
-    await expect(checkoutPage.title()).toHaveText('Checkout: Complete!');
-    await expect(checkoutPage.confirmationHeader()).toHaveText('Thank you for your order!');
-    await checkoutPage.backToProducts();
+    await expect(checkoutCompletePage.title()).toHaveText('Checkout: Complete!');
+    await expect(checkoutCompletePage.confirmationHeader()).toHaveText('Thank you for your order!');
+    await checkoutCompletePage.backToProducts();
     await expect(page).toHaveURL('/inventory.html');
   });
 });

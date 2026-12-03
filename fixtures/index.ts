@@ -5,6 +5,7 @@ import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { users } from '../test-data/users';
 import { CheckoutOverviewPage } from '../pages/CheckoutOverviewPage';
+import { CheckoutCompletePage } from '../pages/CheckoutCompletePage';
 
 type Pages = {
   loginPage: LoginPage;
@@ -13,6 +14,7 @@ type Pages = {
   checkoutPage: CheckoutPage;
   loggedInInventoryPage: InventoryPage;
   checkoutOverviewPage: CheckoutOverviewPage;
+  checkoutCompletePage: CheckoutCompletePage;
 };
 
 export const test = base.extend<Pages>({
@@ -35,6 +37,9 @@ export const test = base.extend<Pages>({
   },
   checkoutOverviewPage: async ({ page }, use) => {
     await use(new CheckoutOverviewPage(page));
+  },
+  checkoutCompletePage: async ({ page }, use) => {
+  await use(new CheckoutCompletePage(page));
   }
 });
 

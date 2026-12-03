@@ -13,12 +13,6 @@ export class CheckoutPage {
   async continueToOverview() {
     await this.page.getByTestId('continue').click();
   }
-  confirmationHeader() {
-    return this.page.getByTestId('complete-header');
-  }
-  async backToProducts() {
-    await this.page.getByTestId('back-to-products').click();
-  }
   errorMessage() {
     return this.page.getByTestId('error');
   }
