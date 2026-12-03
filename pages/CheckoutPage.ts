@@ -28,4 +28,9 @@ export class CheckoutPage {
   async backToProducts() {
     await this.page.getByTestId('back-to-products').click();
   }
+
+  errorMessage() {
+    return this.page.getByTestId('error');
+  }
+  
 }
