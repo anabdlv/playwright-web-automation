@@ -1,28 +1,44 @@
-# playwright-web-automation
+<h1 align="center">Playwright Web Automation</h1>
 
-[![Playwright Tests](https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml)
+<p align="center">
+  End-to-end test automation for an e-commerce site, built with Playwright and TypeScript.
+</p>
 
-End-to-end web test automation with Playwright and TypeScript, running against [SauceDemo](https://www.saucedemo.com), a public practice site. The suite runs on GitHub Actions on every push, and the HTML report is saved as an artifact of each run.
+<p align="center">
+  <a href="https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml"><img src="https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml/badge.svg" alt="Playwright Tests"></a>
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white" alt="Playwright">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/github/license/anabdlv/playwright-web-automation" alt="MIT license">
+</p>
+
+13 tests run against [SauceDemo](https://www.saucedemo.com), a public practice site, covering login, cart, checkout and the full purchase flow. The suite runs on GitHub Actions on every push, and the HTML report is saved as an artifact of each run.
+
+<p align="center">
+  <img src="docs/report.png" alt="Playwright HTML report with all tests passing" width="720">
+</p>
 
 ## What's covered
 
-- **Login** (`tests/login.spec.ts`): a valid user lands on the products page; locked out user, wrong credentials, empty username and empty password show the right error. The error cases are a single data-driven test.
-- **Cart** (`tests/cart.spec.ts`): adding a product updates the cart counter, and removing it empties the cart.
-- **Checkout form** (`tests/checkout.spec.ts`): empty first name, last name or postal code shows the right error. The cases are data-driven.
-- **Order overview** (`tests/checkout-overview.spec.ts`): the order total equals the sum of the items plus tax.
-- **Products** (`tests/inventory.spec.ts`): sorting by price orders the product list.
-- **Purchase flow** (`tests/purchase.spec.ts`): complete golden path from login to order confirmation, split into named steps that show up in the report.
+| Area | Spec | Tests | Tags |
+| --- | --- | --- | --- |
+| Login: valid user and four error cases (data-driven) | `tests/login.spec.ts` | 5 | `@smoke` `@regression` |
+| Cart: counter and item removal | `tests/cart.spec.ts` | 2 | `@smoke` `@regression` |
+| Checkout form: empty first name, last name and postal code (data-driven) | `tests/checkout.spec.ts` | 3 | `@regression` |
+| Order overview: total equals items plus tax | `tests/checkout-overview.spec.ts` | 1 | `@regression` |
+| Products: sorting by price | `tests/inventory.spec.ts` | 1 | `@regression` |
+| Purchase flow: golden path from login to confirmation | `tests/purchase.spec.ts` | 1 | `@smoke` |
 
-## Highlights
+## Design decisions
 
-- **Page Object Model**: one class per page in `pages/`, with locators defined once and methods named after user actions. Assertions stay in the tests.
-- **Custom fixtures**: page objects are injected into tests (`fixtures/index.ts`). A `loggedInInventoryPage` fixture does the login before the test, so tests that are not about login start where they matter.
-- **Test data kept out of the tests**: users, buyer data and the invalid login and checkout cases live in `test-data/`.
-- **Tags**: `@smoke` marks the essential tests and `@regression` the broader checks, so each group can run on its own.
-- **Web-first assertions**: no fixed waits; Playwright retries until the condition is met, and `expect.poll` is used where the page changes after an action.
-- **Continuous integration**: GitHub Actions installs the dependencies and runs the suite on every push and pull request.
+- **Page Object Model.** One class per page in `pages/`. Locators are defined once and methods are named after user actions. Assertions stay in the tests, so a page class never decides what a test expects.
+- **Fixtures instead of setup code.** Page objects are injected through `fixtures/index.ts`, and a `loggedInInventoryPage` fixture does the login before the test. Tests that are not about login start where they matter, and the login tests keep the login explicit.
+- **Test data outside the tests.** Users, buyer data and the invalid input cases live in `test-data/`. Login and checkout error cases are one data-driven test each, so a new case is one new row.
+- **Tags for the right run.** `@smoke` marks the tests that must pass for the system to be usable. `@regression` covers the broader checks.
+- **No fixed waits.** Playwright's web-first assertions retry until the condition is met. Where a page changes after an action, such as sorting, `expect.poll` waits for the final state.
 
-![Playwright HTML report with all tests passing](docs/report.png)
+## Tech stack
+
+Playwright, TypeScript, GitHub Actions.
 
 ## Getting started
 
@@ -36,29 +52,34 @@ npx playwright install
 npm test
 ```
 
-Run only the smoke tests:
+Other useful commands:
 
 ```bash
-npm run test:smoke
-```
-
-Open the HTML report after a run:
-
-```bash
-npm run report
+npm run test:smoke                    # only the essential tests
+npx playwright test --grep @regression  # only the regression tests
+npm run report                        # open the HTML report after a run
 ```
 
 ## Project structure
 
-- `tests/` - test specs, one file per feature area
-- `pages/` - page objects, one class per page
-- `fixtures/` - custom fixtures that provide the page objects and the logged-in state
-- `test-data/` - test users, buyer data and the invalid input cases
-- `utils/` - small helpers, such as turning a price text into a number
-- `.github/workflows/` - the CI workflow
-- `playwright.config.ts` - Playwright configuration (base URL, test id attribute, browsers)
+```
+tests/        test specs, one file per feature area
+pages/        page objects, one class per page
+fixtures/     custom fixtures: page objects and the logged-in state
+test-data/    test users, buyer data and invalid input cases
+utils/        small helpers, such as turning a price text into a number
+.github/      the CI workflow
+```
 
 ## Roadmap
 
-- Accessibility checks and API tests
-- Additional browsers in CI
+- [x] Page Object Model, fixtures and data-driven tests
+- [x] Smoke and regression tags
+- [x] CI with GitHub Actions
+- [ ] Accessibility checks
+- [ ] API tests
+- [ ] More browsers in CI
+
+## About
+
+Built by Ana Bárbara Vieira, QA engineer. [Connect on LinkedIn](https://www.linkedin.com/in/anabarbaravieira/)
