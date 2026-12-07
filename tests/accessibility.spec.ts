@@ -1,36 +1,34 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../fixtures';
+import { scanPage } from '../utils/accessibility';
 
 test('Accessibility - login page', { tag: '@a11y' }, async ({ page, loginPage }, testInfo) => {
   await loginPage.goto();
-
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa'])
-    .analyze();
-
-  await testInfo.attach('axe-violations', {
-    body: JSON.stringify(results.violations, null, 2),
-    contentType: 'application/json',
-  });
-
-  console.log(`Violations: ${results.violations.length}, passes: ${results.passes.length}, needs review: ${results.incomplete.length}`);
+  const results = await scanPage(page, testInfo);
+  expect(results.violations).toEqual([]);
 });
 
 test('Accessibility - products page', { tag: '@a11y' }, async ({ page, loggedInInventoryPage }, testInfo) => {
   await expect(loggedInInventoryPage.products()).toHaveCount(6);
+  const results = await scanPage(page, testInfo);
+  expect(results.violations).toEqual([]);
+});
 
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa'])
-    .analyze();
+test('Accessibility - cart page', { tag: '@a11y' }, async ({ page, loggedInInventoryPage, cartPage }, testInfo) => {
+  await loggedInInventoryPage.addToCart('sauce-labs-backpack');
+  await loggedInInventoryPage.openCart();
+  await expect(cartPage.title()).toHaveText('Your Cart');
 
-  await testInfo.attach('axe-violations', {
-    body: JSON.stringify(results.violations, null, 2),
-    contentType: 'application/json',
-  });
-    await testInfo.attach('axe-needs-review', {
-    body: JSON.stringify(results.incomplete, null, 2),
-    contentType: 'application/json',
-  });
+  const results = await scanPage(page, testInfo);
+  expect(results.violations).toEqual([]);
+});
 
-  console.log(`Violations: ${results.violations.length}, passes: ${results.passes.length}, needs review: ${results.incomplete.length}`);
+test('Accessibility - checkout information page', { tag: '@a11y' }, async ({ page, loggedInInventoryPage, cartPage, checkoutPage }, testInfo) => {
+  await loggedInInventoryPage.addToCart('sauce-labs-backpack');
+  await loggedInInventoryPage.openCart();
+  await cartPage.checkout();
+  await expect(checkoutPage.title()).toHaveText('Checkout: Your Information');
+
+  const results = await scanPage(page, testInfo);
+  expect(results.violations).toEqual([]);
 });

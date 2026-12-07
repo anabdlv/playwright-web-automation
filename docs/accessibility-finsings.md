@@ -8,6 +8,8 @@ Automated and manual accessibility checks against [SauceDemo](https://www.sauced
 | --- | --- | --- | --- |
 | Login | 0 | 18 | 0 |
 | Products | 0 | 25 | 1 (3 elements) |
+| Cart | 0 | 23 | 0 |
+| Checkout (information) | 0 | 26 | 0 |
 
 Zero violations does not mean the pages are accessible. It means no rule that a tool can check was broken. Keyboard behavior, screen reader announcements, focus order and the quality of text alternatives need a person.
 
@@ -27,4 +29,3 @@ How to reproduce: run `npx playwright test -g "Accessibility"` and open the `axe
 
 - Keyboard navigation (tab order, focus visibility, submitting with Enter)
 - Screen reader behavior
-- Cart and checkout pages
