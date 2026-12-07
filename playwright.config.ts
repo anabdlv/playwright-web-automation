@@ -34,20 +34,10 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    { name: 'chromium', testMatch: 'web/**/*.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox',  testMatch: 'web/**/*.spec.ts', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit',   testMatch: 'web/**/*.spec.ts', use: { ...devices['Desktop Safari'] } },
+    { name: 'api',      testMatch: 'api/**/*.spec.ts' },
 
     /* Test against mobile viewports. */
     // {

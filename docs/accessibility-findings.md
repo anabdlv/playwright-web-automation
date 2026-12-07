@@ -1,6 +1,6 @@
 # Accessibility findings
 
-Automated and manual accessibility checks against [SauceDemo](https://www.saucedemo.com), a public practice site. Automated scans use [axe-core](https://github.com/dequelabs/axe-core) through `@axe-core/playwright`, limited to WCAG 2.x level A and AA rules (`tests/accessibility.spec.ts`).
+Automated and manual accessibility checks against [SauceDemo](https://www.saucedemo.com), a public practice site. Automated scans use [axe-core](https://github.com/dequelabs/axe-core) through `@axe-core/playwright`, limited to WCAG 2.x level A and AA rules (`tests/web/accessibility.spec.ts`).
 
 ## Summary
 
