@@ -3,6 +3,7 @@ import { users } from '../../test-data/users';
 
 test('Keyboard - login form works with Tab and Enter', { tag: '@a11y' }, async ({ page, loginPage }) => {
   await loginPage.goto();
+  await expect(page.getByTestId('login-button')).toBeVisible();
 
   await page.keyboard.press('Tab');
   await expect(page.getByTestId('username')).toBeFocused();
@@ -18,6 +19,7 @@ test('Keyboard - login form works with Tab and Enter', { tag: '@a11y' }, async (
 
 test('Keyboard - submitting the empty login form with Enter shows the error', { tag: '@a11y' }, async ({ page, loginPage }) => {
   await loginPage.goto();
+  await expect(page.getByTestId('login-button')).toBeVisible();
 
   await page.keyboard.press('Tab');
   await expect(page.getByTestId('username')).toBeFocused();

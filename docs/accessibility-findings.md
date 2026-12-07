@@ -34,7 +34,7 @@ How to reproduce: run `npx playwright test -g "Accessibility"` and open the `axe
 | Criterion | WCAG 2.4.3 Focus Order (level A) |
 | Severity | Moderate. The filter still works, but each change costs extra navigation. |
 | How to reproduce | Log in, move focus to the sort filter with `Tab`, press the down arrow once. The list is re-sorted and the focus indicator disappears. |
-| Automated check | Not detected by axe-core (0 violations). Found with `tests/keyboard.spec.ts`, kept as an expected failure (`test.fail`) until the site is fixed. |
+| Automated check | Not detected by axe-core (0 violations). Found with `tests/web/keyboard.spec.ts`, kept as an expected failure (`test.fail`) until the site is fixed. |
 
 ## Not covered yet
 
