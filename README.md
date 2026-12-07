@@ -1,22 +1,26 @@
 # playwright-web-automation
 
-End-to-end web test automation with Playwright and TypeScript, running against [SauceDemo](https://www.saucedemo.com), a public practice site.
+[![Playwright Tests](https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml/badge.svg)](https://github.com/anabdlv/playwright-web-automation/actions/workflows/playwright.yml)
 
-This is a work in progress: I am building it step by step as a portfolio of code-based test automation.
+End-to-end web test automation with Playwright and TypeScript, running against [SauceDemo](https://www.saucedemo.com), a public practice site. The suite runs on GitHub Actions on every push, and the HTML report is saved as an artifact of each run.
 
 ## What's covered
 
-- **Login** (`tests/login.spec.ts`): valid user lands on the products page; locked out user, wrong credentials, empty username and empty password show the right error. The four error cases are a single data-driven test.
-- **Cart** (`tests/cart.spec.ts`): adding a product updates the cart counter.
+- **Login** (`tests/login.spec.ts`): a valid user lands on the products page; locked out user, wrong credentials, empty username and empty password show the right error. The error cases are a single data-driven test.
+- **Cart** (`tests/cart.spec.ts`): adding a product updates the cart counter, and removing it empties the cart.
+- **Checkout form** (`tests/checkout.spec.ts`): empty first name, last name or postal code shows the right error. The cases are data-driven.
+- **Order overview** (`tests/checkout-overview.spec.ts`): the order total equals the sum of the items plus tax.
+- **Products** (`tests/inventory.spec.ts`): sorting by price orders the product list.
 - **Purchase flow** (`tests/purchase.spec.ts`): complete golden path from login to order confirmation, split into named steps that show up in the report.
 
 ## Highlights
 
 - **Page Object Model**: one class per page in `pages/`, with locators defined once and methods named after user actions. Assertions stay in the tests.
-- **Custom fixtures**: page objects are injected into tests (`fixtures/index.ts`), so tests don't build them by hand.
-- **Test data kept out of the tests**: users, buyer data and login cases live in `test-data/`.
-- **Tags**: `@smoke` marks the essential tests, so they can run on their own.
-- **Web-first assertions**: no fixed waits; Playwright retries until the condition is met.
+- **Custom fixtures**: page objects are injected into tests (`fixtures/index.ts`). A `loggedInInventoryPage` fixture does the login before the test, so tests that are not about login start where they matter.
+- **Test data kept out of the tests**: users, buyer data and the invalid login and checkout cases live in `test-data/`.
+- **Tags**: `@smoke` marks the essential tests and `@regression` the broader checks, so each group can run on its own.
+- **Web-first assertions**: no fixed waits; Playwright retries until the condition is met, and `expect.poll` is used where the page changes after an action.
+- **Continuous integration**: GitHub Actions installs the dependencies and runs the suite on every push and pull request.
 
 ## Getting started
 
@@ -44,14 +48,15 @@ npm run report
 
 ## Project structure
 
-- `tests/` - test specs, grouped by feature area
-- `pages/` - page objects
-- `fixtures/` - custom fixtures that provide the page objects
-- `test-data/` - test users, buyer data and login cases
+- `tests/` - test specs, one file per feature area
+- `pages/` - page objects, one class per page
+- `fixtures/` - custom fixtures that provide the page objects and the logged-in state
+- `test-data/` - test users, buyer data and the invalid input cases
+- `utils/` - small helpers, such as turning a price text into a number
+- `.github/workflows/` - the CI workflow
 - `playwright.config.ts` - Playwright configuration (base URL, test id attribute, browsers)
 
 ## Roadmap
 
-- More cart and checkout scenarios (remove item, empty fields, order total, sorting)
-- Accessibility, API and data-driven tests
-- Additional browsers and CI with GitHub Actions
+- Accessibility checks and API tests
+- Additional browsers in CI
