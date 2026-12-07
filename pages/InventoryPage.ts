@@ -23,4 +23,12 @@ export class InventoryPage {
     await this.page.getByTestId('shopping-cart-link').click();
   }
 
+  async sortBy(option: string) {
+    await this.page.getByTestId('product-sort-container').selectOption({ label: option });
+  }
+
+  prices() {
+    return this.page.getByTestId('inventory-item-price');
+  }
+
 }
