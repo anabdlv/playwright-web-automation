@@ -4,15 +4,21 @@
   "description": "End-to-end web test automation with Playwright and TypeScript, against SauceDemo",
   "main": "index.js",
   "scripts": {
-  "test": "npx playwright test",
-  "test:smoke": "npx playwright test --grep @smoke",
-  "report": "npx playwright show-report"
-},
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "report": "npx playwright show-report"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anabdlv/playwright-web-automation.git"
   },
-  "keywords": ["playwright", "typescript", "test-automation", "qa", "e2e"],
+  "keywords": [
+    "playwright",
+    "typescript",
+    "test-automation",
+    "qa",
+    "e2e"
+  ],
   "author": "Ana Bárbara Vieira",
   "license": "MIT",
   "type": "commonjs",
@@ -21,6 +27,7 @@
   },
   "homepage": "https://github.com/anabdlv/playwright-web-automation#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6"
   }
