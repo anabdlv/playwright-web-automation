@@ -22,6 +22,8 @@ End-to-end web test automation with Playwright and TypeScript, running against [
 - **Web-first assertions**: no fixed waits; Playwright retries until the condition is met, and `expect.poll` is used where the page changes after an action.
 - **Continuous integration**: GitHub Actions installs the dependencies and runs the suite on every push and pull request.
 
+![Playwright HTML report with all tests passing](docs/report.png)
+
 ## Getting started
 
 Requirements: Node.js (LTS) and Git.
