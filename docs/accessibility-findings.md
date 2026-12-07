@@ -25,7 +25,17 @@ axe reported one rule, `color-contrast` (WCAG 1.4.3 Contrast (Minimum), level AA
 
 How to reproduce: run `npx playwright test -g "Accessibility"` and open the `axe-needs-review` attachment in the HTML report, then inspect each element in the browser DevTools and read the contrast ratio from the color picker.
 
+## Keyboard: the sort filter loses focus after changing the option
+
+| Field | Detail |
+| --- | --- |
+| Page | Products |
+| Problem | After changing the sort option with the keyboard, focus leaves the filter. The next key press has no effect, so a keyboard user must tab back to the filter after every change. |
+| Criterion | WCAG 2.4.3 Focus Order (level A) |
+| Severity | Moderate. The filter still works, but each change costs extra navigation. |
+| How to reproduce | Log in, move focus to the sort filter with `Tab`, press the down arrow once. The list is re-sorted and the focus indicator disappears. |
+| Automated check | Not detected by axe-core (0 violations). Found with `tests/keyboard.spec.ts`, kept as an expected failure (`test.fail`) until the site is fixed. |
+
 ## Not covered yet
 
-- Keyboard navigation (tab order, focus visibility, submitting with Enter)
 - Screen reader behavior

@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures';
-import { buyer } from '../test-data/buyer';
-import { toNumber } from '../utils/money';
+import { test, expect } from '../../fixtures';
+import { buyer } from '../../test-data/buyer';
+import { toNumber } from '../../utils/money';
 
 test('Checkout overview - total equals items plus tax', { tag: '@regression' }, async ({ loggedInInventoryPage, cartPage, checkoutPage, checkoutOverviewPage }) => {
   await loggedInInventoryPage.addToCart('sauce-labs-backpack');

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '../fixtures';
-import { scanPage } from '../utils/accessibility';
+import { expect, test } from '../../fixtures';
+import { scanPage } from '../../utils/accessibility';
 
 test('Accessibility - login page', { tag: '@a11y' }, async ({ page, loginPage }, testInfo) => {
   await loginPage.goto();

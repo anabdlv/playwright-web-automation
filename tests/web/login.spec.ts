@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures';
-import { users } from '../test-data/users';
-import { invalidLoginCases } from '../test-data/loginCases';
+import { test, expect } from '../../fixtures';
+import { users } from '../../test-data/users';
+import { invalidLoginCases } from '../../test-data/loginCases';
 
 test('Login - valid user lands on products page', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage }) => {
   await loginPage.goto();

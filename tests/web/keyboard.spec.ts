@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures';
-import { users } from '../test-data/users';
+import { test, expect } from '../../fixtures';
+import { users } from '../../test-data/users';
 
 test('Keyboard - login form works with Tab and Enter', { tag: '@a11y' }, async ({ page, loginPage }) => {
   await loginPage.goto();

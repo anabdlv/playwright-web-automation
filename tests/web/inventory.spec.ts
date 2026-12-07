@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures';
-import { toNumber } from '../utils/money';
+import { test, expect } from '../../fixtures';
+import { toNumber } from '../../utils/money';
 
 test('Inventory - sorting by price low to high orders the products', { tag: '@regression' }, async ({ loggedInInventoryPage }) => {
   await loggedInInventoryPage.sortBy('Price (low to high)');

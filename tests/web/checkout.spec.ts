@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures';
-import { invalidCheckoutCases } from '../test-data/checkoutCases';
+import { test, expect } from '../../fixtures';
+import { invalidCheckoutCases } from '../../test-data/checkoutCases';
 
 for (const c of invalidCheckoutCases) {
   test(`Checkout - ${c.name} shows an error`, { tag: '@regression' }, async ({ page, loggedInInventoryPage, cartPage, checkoutPage }) => {

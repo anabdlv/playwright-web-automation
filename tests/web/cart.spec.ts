@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures';
-import { users } from '../test-data/users';
+import { test, expect } from '../../fixtures';
+import { users } from '../../test-data/users';
 
 test('Cart - adding a product updates the cart counter', { tag: '@smoke' }, async ({ loggedInInventoryPage }) => {
   await loggedInInventoryPage.addToCart('sauce-labs-backpack');

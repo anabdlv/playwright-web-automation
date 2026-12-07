@@ -1,6 +1,6 @@
-import { test, expect } from '../fixtures';
-import { users } from '../test-data/users';
-import { buyer } from '../test-data/buyer';
+import { test, expect } from '../../fixtures';
+import { users } from '../../test-data/users';
+import { buyer } from '../../test-data/buyer';
 
 test('Purchase - complete flow from login to confirmation', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage, cartPage, checkoutPage, checkoutOverviewPage, checkoutCompletePage }) => {
     await test.step('Log in', async () => {
